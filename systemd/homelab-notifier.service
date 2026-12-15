@@ -1,0 +1,10 @@
+[Unit]
+Description=Umbrel-meldingen
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+ExecStart=/usr/bin/python3 -I @HOME@/homelab/notifier.py
+TimeoutStartSec=120

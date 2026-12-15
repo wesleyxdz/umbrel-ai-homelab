@@ -1,0 +1,19 @@
+[Unit]
+Description=Claude Code Remote Control (bedienen vanaf telefoon/claude.ai)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@/projects
+Environment=HOME=@HOME@
+Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/tmux new -d -s rc -x 200 -y 50 "cd @HOME@/projects && @HOME@/.local/bin/claude remote-control --name Thuis-agent"
+ExecStop=/usr/bin/tmux kill-session -t rc
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target

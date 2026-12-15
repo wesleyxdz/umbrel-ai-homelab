@@ -1,0 +1,54 @@
+# --- versiebeheer-blok (niet weghalen) ---
+# Geheimen
+*.env
+.env*
+*.keys
+prod.keys
+title.keys
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets/
+# Game-materiaal: nooit in een repo (eigen dumps, roms, gegenereerde game-code, assets)
+*.nsp
+*.nsz
+*.xci
+*.nca
+*.nso
+*.nro
+*.xex
+*.iso
+*.cso
+*.chd
+*.pkg
+*.rpf
+*.elf
+*.self
+*.sprx
+*.prx
+*.sav
+romfs/
+exefs/
+extracted/
+dump/
+dumps/
+game/
+assets/
+generated/
+# Build-uitvoer en rommel
+build/
+build-*/
+out/
+dist/
+*.o
+*.a
+*.so
+*.log
+*.tmp
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.cache/
+# --- einde versiebeheer-blok ---

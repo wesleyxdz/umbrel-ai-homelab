@@ -1,0 +1,10 @@
+[Unit]
+Description=Bewaking meldingsdiensten
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+ExecStart=/usr/bin/python3 -I @HOME@/homelab/watchdog.py
+TimeoutStartSec=60

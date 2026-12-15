@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram-bot (vaste knoppen)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+ExecStart=/usr/bin/python3 -I @HOME@/homelab/bot.py
+Restart=always
+RestartSec=10
+MemoryMax=80M
+
+[Install]
+WantedBy=multi-user.target
