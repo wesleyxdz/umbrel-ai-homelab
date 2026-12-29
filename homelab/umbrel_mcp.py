@@ -1,4 +1,4 @@
-"""Minimale MCP-client voor de Umbrel, ALLEEN leesacties. Token komt uit ~/.claude.json (mcpServers.umbrel)."""
+"""Minimal MCP client for the Umbrel, READ actions only. The token comes from ~/.claude.json (mcpServers.umbrel)."""
 import json, os, urllib.request
 from common import CFG
 
@@ -28,7 +28,7 @@ def _post(body, session=None):
 
 def call(tool, args=None):
     if tool not in READ_ONLY:
-        raise PermissionError(f"{tool} is geen leesactie")
+        raise PermissionError(f"{tool} is not a read action")
     _, sid = _post({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
         "protocolVersion": "2025-06-18", "capabilities": {},
         "clientInfo": {"name": "homelab-notifier", "version": "1"}}})

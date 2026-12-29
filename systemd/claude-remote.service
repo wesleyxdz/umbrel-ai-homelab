@@ -1,5 +1,5 @@
 [Unit]
-Description=Claude Code Remote Control (bedienen vanaf telefoon/claude.ai)
+Description=Claude Code Remote Control (from your phone or claude.ai)
 After=network-online.target
 Wants=network-online.target
 
@@ -10,7 +10,7 @@ Group=@USER@
 WorkingDirectory=@HOME@/projects
 Environment=HOME=@HOME@
 Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/tmux new -d -s rc -x 200 -y 50 "cd @HOME@/projects && @HOME@/.local/bin/claude remote-control --name Thuis-agent"
+ExecStart=/usr/bin/tmux new -d -s rc -x 200 -y 50 "cd @HOME@/projects && @HOME@/.local/bin/claude remote-control --name home-agent"
 ExecStop=/usr/bin/tmux kill-session -t rc
 Restart=always
 RestartSec=60

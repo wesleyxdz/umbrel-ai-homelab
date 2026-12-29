@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Internetstoringen bijhouden. Draait elke minuut via systemd (netwatch.timer).
+"""Keeps track of internet outages. Runs every minute (homelab-netwatch.timer).
 
-Tijdens een storing kan Telegram niet, dus de melding komt zodra het internet terug is, met begin en duur.
+Telegram is unreachable during an outage, so the message is sent once the internet is back, with start and duration.
 """
 import json, os, socket, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CFG, send, fmt, load, save
+from common import CFG, send, fmt, tr
 
 STATE_FILE = os.path.expanduser("~/.local/state/homelab-netwatch.json")
 INTERNET = [("1.1.1.1", 443), ("8.8.8.8", 443), ("9.9.9.9", 443)]
 MODEM = (CFG.get("MODEM_IP", "192.168.1.1"), 80)
-FAILS_NEEDED = 2  # 2 minuten op rij weg = storing (geen melding bij één gemiste check)
+FAILS_NEEDED = 2  # gone for 2 minutes in a row = outage (one missed check is not)
 
 
 def reachable(host, port, timeout=4):
@@ -20,7 +20,6 @@ def reachable(host, port, timeout=4):
         return True
     except OSError:
         return False
-
 
 
 def main():
@@ -38,11 +37,13 @@ def main():
     else:
         if "down_since" in state:
             start = time.strftime("%H:%M", time.localtime(state["down_since"]))
-            extra = "\n📡 Het modem was ook onbereikbaar (stroom of modem-herstart?)" if state.get("modem_down") else ""
+            extra = tr("\n📡 The modem was unreachable too (power, or a modem restart?)",
+                       "\n📡 Het modem was ook onbereikbaar (stroom of modem-herstart?)") if state.get("modem_down") else ""
             try:
-                send(f"🌐 Internet is terug!\nWeg sinds {start}, duur ±{fmt(now - state['down_since'])}.{extra}")
+                dur = fmt(now - state["down_since"])
+                send(tr(f"🌐 Internet is back!\nGone since {start}, for about {dur}.", f"🌐 Internet is terug!\nWeg sinds {start}, duur ±{dur}.") + extra)
             except OSError:
-                return  # Telegram nog niet bereikbaar: toestand bewaren en volgende minuut opnieuw
+                return  # Telegram not reachable yet: keep the state, try again next minute
         state = {}
 
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)

@@ -1,0 +1,21 @@
+# Optional: Syncthing on the Umbrel, as a Portainer stack. Keeps the Obsidian vault in sync between the VM and your phone.
+# Named volumes only: on Umbrel, bind mounts do not survive a Portainer update.
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    hostname: umbrel-syncthing
+    environment:
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - syncthing-config:/var/syncthing
+      - vault:/vault
+    ports:
+      - "8388:8384"        # web interface: set a password right away
+      - "22000:22000/tcp"
+      - "22000:22000/udp"
+    restart: unless-stopped
+volumes:
+  syncthing-config:
+  vault:

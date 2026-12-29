@@ -1,0 +1,6 @@
+#!/bin/sh
+# Ask Codex something: cx "question". Codex works in /srv/codex; put files there that it may read or change.
+[ $# -gt 0 ] || { echo 'Usage: cx "question"'; exit 2; }
+# No firewall, no Codex.
+sudo nft list table inet codexblock >/dev/null 2>&1 || { echo "The codex firewall is not active: sudo systemctl start codex-firewall"; exit 1; }
+exec sudo -u codex -H codex exec --skip-git-repo-check -C /srv/codex "$*" </dev/null

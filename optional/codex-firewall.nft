@@ -1,0 +1,19 @@
+# For the Linux user codex only: internet and DNS are allowed; the home network, the Umbrel, other VMs and Tailscale are not.
+table inet codexblock
+delete table inet codexblock
+table inet codexblock {
+  chain out {
+    type filter hook output priority 0; policy accept;
+    meta skuid "codex" jump codex
+  }
+  chain codex {
+    udp dport 53 accept
+    tcp dport 53 accept
+    ip daddr 127.0.0.0/8 tcp dport 22 reject
+    ip6 daddr ::1 tcp dport 22 reject
+    ip daddr 127.0.0.0/8 accept
+    ip6 daddr ::1 accept
+    ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, 224.0.0.0/4 } reject
+    ip6 daddr { fc00::/7, fe80::/10, ff00::/8 } reject
+  }
+}

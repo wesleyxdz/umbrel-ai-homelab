@@ -1,5 +1,5 @@
 [Unit]
-Description=Bewaking meldingsdiensten, elke 5min
+Description=Watches the alert services, every 5 minutes
 
 [Timer]
 OnBootSec=2min

@@ -1,5 +1,5 @@
 [Unit]
-Description=Internetstoringen, elke 1min
+Description=Internet outages, every minute
 
 [Timer]
 OnBootSec=2min

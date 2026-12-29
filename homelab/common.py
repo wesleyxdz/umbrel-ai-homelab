@@ -1,4 +1,4 @@
-"""Gedeeld: config lezen, Telegram-bericht sturen, meldingen één keer + herstel."""
+"""Shared: read the config, send a Telegram message, report a problem once and once more when it is over."""
 import json, os, time, urllib.parse, urllib.request
 
 CONFIG = os.path.expanduser("~/.config/homelab/config.env")
@@ -16,6 +16,12 @@ def env(path=CONFIG):
 
 
 CFG = env()
+NL = CFG.get("BOT_LANG", "en").lower() == "nl"
+
+
+def tr(en, nl):
+    """Text in the language chosen with BOT_LANG in config.env."""
+    return nl if NL else en
 
 
 def send(text):
@@ -25,7 +31,7 @@ def send(text):
 
 def fmt(seconds):
     m = int(seconds // 60)
-    return f"{m // 60} u {m % 60} min" if m >= 60 else f"{m} min"
+    return f"{m // 60} {tr('h', 'u')} {m % 60} min" if m >= 60 else f"{m} min"
 
 
 def load(path):
@@ -38,7 +44,7 @@ def save(path, state):
 
 
 class Alerts:
-    """Elke melding één keer, en één keer bij herstel (met duur). Geen bombardement."""
+    """Report each problem once, and once when it is over (with its duration)."""
     def __init__(self, state):
         self.state = state
         self.active = state.setdefault("active", {})
@@ -50,7 +56,7 @@ class Alerts:
         elif not problem and key in self.active:
             since = self.active.pop(key)
             if msg_ok:
-                send(f"{msg_ok} (duurde {fmt(time.time() - since)})")
+                send(f"{msg_ok} ({tr('lasted', 'duurde')} {fmt(time.time() - since)})")
 
     def once(self, key, msg):
         seen = self.state.setdefault("seen", [])

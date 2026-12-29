@@ -1,0 +1,14 @@
+[Unit]
+Description=Firewall for the user codex (no home network)
+After=local-fs.target
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/codex-firewall.nft
+ExecStop=/usr/sbin/nft delete table inet codexblock
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+# Agent VM (Debian on my Umbrel)
+
+I am Claude Code in a Debian VM on <NAME>'s Umbrel. Keep answers short.
+Times in <TIME ZONE>.
+
+## Setup
+- Umbrel: <IP>, reachable through the MCP server `umbrel` (apps, VMs, files in Downloads).
+- This VM: Debian, user <user>, sudo without a password.
+
+## Rules
+- Routine work (packages, files, restarting apps): just do it.
+- **Deleting** (apps, VMs, data, files): always ask first.
+- Open nothing to the internet (no port forwards). From outside only through Tailscale.
+- Never show passwords or tokens or save them in files, except in ~/.config/homelab/config.env (chmod 600).
+
+## Alerts (Telegram)
+- `tg "text"` sends me a message (for example when a long task is done).
+- Services: homelab-bot (buttons /status /pc /speed), homelab-notifier (5 min), homelab-netwatch (1 min),
+  homelab-watchdog (5 min). Scripts in ~/homelab, state in ~/.local/state.
+- The bot uses getUpdates: never call getUpdates yourself while the bot runs.
+- Report each problem once, and once when it is over. No flood of messages.
